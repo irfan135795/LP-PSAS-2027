@@ -1,0 +1,28 @@
+[
+  {
+    "kategori": "sekarang",
+    "mapel": "Pendidikan Agama",
+    "tombol": [
+      { "label": "Islam", "url": "" },
+      { "label": "Kristen", "url": "" }
+    ]
+  },
+  {
+    "kategori": "sekarang",
+    "mapel": "Pendidikan Pancasila",
+    "tombol": [
+      { "label": "grade 7", "url": "" },
+      { "label": "grade 8", "url": "" },
+      { "label": "grade 9", "url": "" }
+    ]
+  },
+  {
+    "kategori": "berikutnya",
+    "mapel": "IPS",
+    "tombol": [
+      { "label": "grade 7", "url": "" },
+      { "label": "grade 8", "url": "" },
+      { "label": "grade 9", "url": "" }
+    ]
+  }
+]
