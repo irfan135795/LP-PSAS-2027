@@ -34,5 +34,23 @@
         "url": ""
       }
     ]
+  },
+  {
+    "kategori": "berikutnya",
+    "mapel": "MATEMATIKA",
+    "tombol": [
+      {
+        "label": "grade 7",
+        "url": ""
+      },
+      {
+        "label": "grade 8",
+        "url": ""
+      },
+      {
+        "label": "grade 9",
+        "url": ""
+      }
+    ]
   }
 ]
