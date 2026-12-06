@@ -5,86 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PSAS Genap - SMPN 52 BEKASI</title>
     <style>
-      body {
-        font-family: Georgia, serif;
-        margin: 0;
-        padding: 0;
-        color: #111;
-      }
-      .container {
-        max-width: 1024px;
-        margin-left: auto;
-        margin-right: auto;
-        padding: 0 20px;
-      }
-      .nav {
-        padding: 15px 0;
-        border-bottom: 1px solid #eee;
-      }
-      .nav .container {
-        display: flex;
-        align-items: center;
-        gap: 25px;
-      }
-      .logo {
-        font-size: 1.25rem;
-        font-weight: bold;
-      }
-      .nav a {
-        text-decoration: none;
-        color: #111;
-      }
-      .hero {
-        min-height: 30vh;
-        padding: 3rem 0;
-        background: #fff4e0;
-      }
-      .hero h1 {
-        font-size: 3rem;
-        margin-bottom: 15px;
-      }
-      h2 {
-        font-size: 1.75rem;
-        margin-top: 30px;
-        margin-bottom: 15px;
-      }
+      body { font-family: Georgia, serif; margin: 0; padding: 0; color: #111; }
+      .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+      .nav { padding: 15px 0; border-bottom: 1px solid #eee; }
+      .nav .container { display: flex; align-items: center; gap: 25px; }
+      .logo { font-size: 1.25rem; font-weight: bold; }
+      .nav a { text-decoration: none; color: #111; }
+      .hero { min-height: 30vh; padding: 3rem 0; background: #fff4e0; }
+      .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+      h2 { font-size: 1.75rem; margin-top: 30px; margin-bottom: 15px; }
       .btn {
-        display: inline-block;
-        background-color: #f37021;
-        color: white;
-        padding: 6px 20px;
-        border: 2px solid black;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        cursor: pointer;
-        margin-right: 5px;
-        margin-bottom: 8px;
+        display: inline-block; background-color: #f37021; color: white;
+        padding: 6px 20px; border: 2px solid black; border-radius: 20px;
+        font-size: 0.9rem; cursor: pointer; margin-right: 6px; margin-bottom: 8px;
       }
-      .btn:hover {
-        background-color: #d95d14;
-      }
+      .btn:hover { background-color: #d95d14; }
       #panelAdmin {
-        display: none;
-        margin-top: 30px;
-        margin-bottom: 50px;
-        padding: 20px;
-        border: 2px solid #198754;
-        border-radius: 8px;
-        background: #f9f9f9;
-        font-family: Arial, sans-serif;
+        display: none; margin: 40px 0 60px; padding: 20px;
+        border: 2px solid #198754; border-radius: 8px;
+        background: #f9f9f9; font-family: Arial, sans-serif;
       }
-      #panelAdmin input {
-        width: 90%;
-        padding: 8px;
-        margin-top: 4px;
-        margin-bottom: 12px;
-        border: 1px solid #bbb;
-        border-radius: 4px;
+      .card-mapel {
+        background: white; border: 1px solid #ccc; padding: 15px;
+        border-radius: 6px; margin-bottom: 15px;
+      }
+      .row-tombol {
+        display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+      }
+      input, select {
+        padding: 7px; border: 1px solid #bbb; border-radius: 4px;
+      }
+      .btn-kecil {
+        padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; color: white;
       }
     </style>
   </head>
   <body>
-    <!-- NAVIGASI -->
     <nav class="nav">
       <div class="container">
         <span class="logo">SMPN 52 BEKASI</span>
@@ -93,7 +49,6 @@
       </div>
     </nav>
 
-    <!-- HERO BANNER -->
     <header class="hero">
       <div class="container">
         <h1>PSAS Genap</h1>
@@ -101,107 +56,165 @@
       </div>
     </header>
 
-    <!-- KONTEN JADWAL -->
     <main class="container" id="jadwal">
       <h2>Jadwal Sekarang</h2>
-
-      <p>Pendidikan Agama</p>
-      <button class="btn" onclick="bukaLink('agama-islam')">Islam</button>
-      <button class="btn" onclick="bukaLink('agama-kristen')">Kristen</button>
-
-      <p>Pendidikan Pancasila</p>
-      <button class="btn" onclick="bukaLink('ppkn-7')">grade 7</button>
-      <button class="btn" onclick="bukaLink('ppkn-8')">grade 8</button>
-      <button class="btn" onclick="bukaLink('ppkn-9')">grade 9</button>
+      <div id="wadah-sekarang">Memuat jadwal...</div>
 
       <h2>Jadwal Berikutnya</h2>
+      <div id="wadah-berikutnya">Memuat jadwal...</div>
 
-      <p>IPS</p>
-      <button class="btn" onclick="bukaLink('ips-7')">grade 7</button>
-      <button class="btn" onclick="bukaLink('ips-8')">grade 8</button>
-      <button class="btn" onclick="bukaLink('ips-9')">grade 9</button>
-
-      <!-- PANEL ADMIN (HANYA MUNCUL JIKA URL DIAKHIRI ?admin=1) -->
+      <!-- PANEL ADMIN DINAMIS -->
       <div id="panelAdmin">
-        <h3>⚙️ Panel Admin - Update Link ke GitHub</h3>
-        <label><b>GitHub Token (Otomatis tersimpan di browser Anda):</b></label><br />
-        <input type="password" id="gh-token" placeholder="Paste GitHub Token (ghp_...) di sini..." /><br />
-        <hr /><br />
+        <h3>⚙️ Panel Admin - Kelola Mapel & Link Ujian</h3>
+        <label><b>GitHub Token:</b></label><br />
+        <input type="password" id="gh-token" placeholder="Paste GitHub Token di sini..." style="width: 95%; margin-top: 5px;" />
+        <hr style="margin: 15px 0;" />
 
-        <label>Agama Islam:</label><br />
-        <input type="text" id="input-agama-islam" placeholder="Paste link di sini..." /><br />
+        <div id="daftar-editor-mapel"></div>
 
-        <label>Agama Kristen:</label><br />
-        <input type="text" id="input-agama-kristen" placeholder="Paste link di sini..." /><br />
+        <button onclick="tambahMapelBaru()" class="btn-kecil" style="background: #0d6efd; font-size: 0.95rem; padding: 10px 16px; margin-bottom: 15px;">
+          ➕ Tambah Mata Pelajaran Baru
+        </button>
+        <br />
 
-        <label>PPKN Grade 7:</label><br />
-        <input type="text" id="input-ppkn-7" placeholder="Paste link di sini..." /><br />
-
-        <label>PPKN Grade 8:</label><br />
-        <input type="text" id="input-ppkn-8" placeholder="Paste link di sini..." /><br />
-
-        <label>PPKN Grade 9:</label><br />
-        <input type="text" id="input-ppkn-9" placeholder="Paste link di sini..." /><br />
-
-        <label>IPS Grade 7:</label><br />
-        <input type="text" id="input-ips-7" placeholder="Paste link di sini..." /><br />
-
-        <label>IPS Grade 8:</label><br />
-        <input type="text" id="input-ips-8" placeholder="Paste link di sini..." /><br />
-
-        <label>IPS Grade 9:</label><br />
-        <input type="text" id="input-ips-9" placeholder="Paste link di sini..." /><br />
-
-        <button
-          id="btnSimpan"
-          onclick="simpanKeGitHub()"
-          style="background: #198754; color: white; padding: 10px 24px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;"
-        >
+        <button id="btnSimpan" onclick="simpanKeGitHub()" class="btn-kecil" style="background: #198754; font-size: 1rem; padding: 12px 24px; font-weight: bold;">
           💾 Simpan & Publikasikan ke Siswa
         </button>
       </div>
     </main>
 
     <script>
-      // === GANTI 2 BARIS INI SESUAI AKUN & REPO GITHUB ANDA ===
-      const GITHUB_USER = 'USERNAME_GITHUB_ANDA';
-      const GITHUB_REPO = 'NAMA_REPO_ANDA';
-      // ========================================================
+      const GITHUB_USER = 'irfan135795';
+      const GITHUB_REPO = 'LP-PSAS-2027';
 
-      const daftarMapel = [
-        'agama-islam',
-        'agama-kristen',
-        'ppkn-7',
-        'ppkn-8',
-        'ppkn-9',
-        'ips-7',
-        'ips-8',
-        'ips-9'
-      ];
-      let dataLinks = {};
-
-      // 1. Ambil data link terbaru dari GitHub saat halaman dibuka
-      async function muatLink() {
-        try {
-          const res = await fetch(`links.json?t=${Date.now()}`);
-          dataLinks = await res.json();
-          daftarMapel.forEach((id) => {
-            const inputEl = document.getElementById('input-' + id);
-            if (inputEl) inputEl.value = dataLinks[id] || '';
-          });
-        } catch (err) {
-          console.error('Gagal memuat links.json:', err);
-        }
-      }
-
-      // 2. Cek apakah dibuka dengan mode admin (?admin=1)
+      let jadwalData = [];
       const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+
       if (isAdmin) {
         document.getElementById('panelAdmin').style.display = 'block';
         document.getElementById('gh-token').value = localStorage.getItem('gh_token') || '';
       }
 
-      // 3. Simpan perubahan link langsung ke file links.json di GitHub
+      // 1. Muat data dari links.json
+      async function muatData() {
+        try {
+          const res = await fetch(`links.json?t=${Date.now()}`);
+          jadwalData = await res.json();
+          renderTampilanSiswa();
+          if (isAdmin) renderEditorAdmin();
+        } catch (err) {
+          console.error('Gagal memuat data:', err);
+        }
+      }
+
+      // 2. Render tombol mapel di halaman siswa
+      function renderTampilanSiswa() {
+        const wadahSekarang = document.getElementById('wadah-sekarang');
+        const wadahBerikutnya = document.getElementById('wadah-berikutnya');
+        wadahSekarang.innerHTML = '';
+        wadahBerikutnya.innerHTML = '';
+
+        jadwalData.forEach((item) => {
+          const judulP = document.createElement('p');
+          judulP.innerText = item.mapel;
+
+          const grupTombol = document.createElement('div');
+          item.tombol.forEach((t) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = t.label;
+            btn.onclick = () => {
+              if (t.url) {
+                const linkValid = t.url.startsWith('http') ? t.url : 'https://' + t.url;
+                window.open(linkValid, '_blank');
+              } else {
+                alert('Link ujian belum dibuka oleh panitia.');
+              }
+            };
+            grupTombol.appendChild(btn);
+          });
+
+          const targetWadah = item.kategori === 'berikutnya' ? wadahBerikutnya : wadahSekarang;
+          targetWadah.appendChild(judulP);
+          targetWadah.appendChild(grupTombol);
+        });
+      }
+
+      // 3. Render form dinamis di panel admin
+      function renderEditorAdmin() {
+        const container = document.getElementById('daftar-editor-mapel');
+        container.innerHTML = '';
+
+        jadwalData.forEach((item, idxMapel) => {
+          const card = document.createElement('div');
+          card.className = 'card-mapel';
+
+          let htmlTombol = '';
+          item.tombol.forEach((t, idxTombol) => {
+            htmlTombol += `
+              <div class="row-tombol">
+                <input type="text" value="${t.label}" placeholder="Nama Tombol (mis: grade 7)" style="width: 140px;"
+                  onchange="jadwalData[${idxMapel}].tombol[${idxTombol}].label = this.value" />
+                <input type="text" value="${t.url}" placeholder="Paste link soal di sini..." style="flex: 1; min-width: 200px;"
+                  onchange="jadwalData[${idxMapel}].tombol[${idxTombol}].url = this.value.trim()" />
+                <button class="btn-kecil" style="background: #dc3545;" onclick="hapusTombol(${idxMapel}, ${idxTombol})">Hapus</button>
+              </div>
+            `;
+          });
+
+          card.innerHTML = `
+            <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;">
+              <input type="text" value="${item.mapel}" placeholder="Nama Mata Pelajaran" style="font-weight: bold; flex: 1;"
+                onchange="jadwalData[${idxMapel}].mapel = this.value" />
+              <select onchange="jadwalData[${idxMapel}].kategori = this.value">
+                <option value="sekarang" ${item.kategori === 'sekarang' ? 'selected' : ''}>Jadwal Sekarang</option>
+                <option value="berikutnya" ${item.kategori === 'berikutnya' ? 'selected' : ''}>Jadwal Berikutnya</option>
+              </select>
+              <button class="btn-kecil" style="background: #6c757d;" onclick="hapusMapel(${idxMapel})">🗑️ Hapus Mapel</button>
+            </div>
+            ${htmlTombol}
+            <button class="btn-kecil" style="background: #17a2b8; margin-top: 5px;" onclick="tambahTombol(${idxMapel})">
+              + Tambah Tombol Kelas/Opsi
+            </button>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // Fungsi tambah/hapus mapel & tombol langsung di browser
+      function tambahMapelBaru() {
+        jadwalData.push({
+          kategori: 'sekarang',
+          mapel: 'Nama Mapel Baru',
+          tombol: [
+            { label: 'grade 7', url: '' },
+            { label: 'grade 8', url: '' },
+            { label: 'grade 9', url: '' }
+          ]
+        });
+        renderEditorAdmin();
+        renderTampilanSiswa();
+      }
+
+      function hapusMapel(idx) {
+        if (confirm('Hapus mata pelajaran ini?')) {
+          jadwalData.splice(idx, 1);
+          renderEditorAdmin();
+          renderTampilanSiswa();
+        }
+      }
+
+      function tambahTombol(idxMapel) {
+        jadwalData[idxMapel].tombol.push({ label: 'grade baru', url: '' });
+        renderEditorAdmin();
+      }
+
+      function hapusTombol(idxMapel, idxTombol) {
+        jadwalData[idxMapel].tombol.splice(idxTombol, 1);
+        renderEditorAdmin();
+      }
+
+      // 4. Simpan semua perubahan ke GitHub
       async function simpanKeGitHub() {
         const token = document.getElementById('gh-token').value.trim();
         if (!token) return alert('Masukkan GitHub Token terlebih dahulu!');
@@ -211,20 +224,17 @@
         btn.innerText = '⏳ Menyimpan ke GitHub...';
         btn.disabled = true;
 
-        const dataBaru = {};
-        daftarMapel.forEach((id) => {
-          dataBaru[id] = document.getElementById('input-' + id).value.trim();
-        });
-
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/links.json`;
-          // Ambil SHA file lama di GitHub
           const getRes = await fetch(apiUrl, {
             headers: { Authorization: `Bearer ${token}` }
           });
           const fileData = await getRes.json();
 
-          // Update isi file links.json via GitHub API
+          // Encode UTF-8 aman ke Base64
+          const jsonStr = JSON.stringify(jadwalData, null, 2);
+          const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
           const updateRes = await fetch(apiUrl, {
             method: 'PUT',
             headers: {
@@ -232,17 +242,17 @@
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              message: 'Update link mapel PSAS',
-              content: btoa(JSON.stringify(dataBaru, null, 2)),
+              message: 'Update mapel & link PSAS dari Admin',
+              content: contentBase64,
               sha: fileData.sha
             })
           });
 
           if (updateRes.ok) {
-            dataLinks = dataBaru;
-            alert('✅ Berhasil! Link terbaru sudah aktif dan bisa diakses seluruh siswa.');
+            renderTampilanSiswa();
+            alert('✅ Berhasil disimpan! Tampilan dan link siswa sudah diperbarui.');
           } else {
-            alert('❌ Gagal menyimpan. Pastikan GitHub Token dan nama repo sudah benar.');
+            alert('❌ Gagal menyimpan. Periksa kembali GitHub Token Anda.');
           }
         } catch (e) {
           alert('❌ Terjadi kesalahan koneksi ke GitHub.');
@@ -252,18 +262,7 @@
         }
       }
 
-      // 4. Buka link saat siswa mengklik tombol mapel
-      function bukaLink(id) {
-        const url = dataLinks[id];
-        if (url) {
-          const linkValid = url.startsWith('http') ? url : 'https://' + url;
-          window.open(linkValid, '_blank');
-        } else {
-          alert('Link ujian untuk mapel ini belum dibuka oleh panitia.');
-        }
-      }
-
-      muatLink();
+      muatData();
     </script>
   </body>
 </html>
