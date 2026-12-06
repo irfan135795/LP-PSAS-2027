@@ -1,0 +1,38 @@
+[
+  {
+    "kategori": "sekarang",
+    "mapel": "IPS",
+    "tombol": [
+      {
+        "label": "grade 7",
+        "url": ""
+      },
+      {
+        "label": "grade 8",
+        "url": ""
+      },
+      {
+        "label": "grade 9",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "kategori": "sekarang",
+    "mapel": "IPA",
+    "tombol": [
+      {
+        "label": "grade 7",
+        "url": ""
+      },
+      {
+        "label": "grade 8",
+        "url": ""
+      },
+      {
+        "label": "grade 9",
+        "url": ""
+      }
+    ]
+  }
+]
