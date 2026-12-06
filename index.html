@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSAS Genap - SMPN 52 BEKASI</title>
+    <style>
+      body {
+        font-family: Georgia, serif;
+        margin: 0;
+        padding: 0;
+        color: #111;
+      }
+      .container {
+        max-width: 1024px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 20px;
+      }
+      .nav {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .nav .container {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: bold;
+      }
+      .nav a {
+        text-decoration: none;
+        color: #111;
+      }
+      .hero {
+        min-height: 30vh;
+        padding: 3rem 0;
+        background: #fff4e0;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+      }
+      h2 {
+        font-size: 1.75rem;
+        margin-top: 30px;
+        margin-bottom: 15px;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #f37021;
+        color: white;
+        padding: 6px 20px;
+        border: 2px solid black;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        margin-right: 5px;
+        margin-bottom: 8px;
+      }
+      .btn:hover {
+        background-color: #d95d14;
+      }
+      #panelAdmin {
+        display: none;
+        margin-top: 30px;
+        margin-bottom: 50px;
+        padding: 20px;
+        border: 2px solid #198754;
+        border-radius: 8px;
+        background: #f9f9f9;
+        font-family: Arial, sans-serif;
+      }
+      #panelAdmin input {
+        width: 90%;
+        padding: 8px;
+        margin-top: 4px;
+        margin-bottom: 12px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI -->
+    <nav class="nav">
+      <div class="container">
+        <span class="logo">SMPN 52 BEKASI</span>
+        <a href="#">menu</a>
+        <a href="#jadwal">Jadwal</a>
+      </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header class="hero">
+      <div class="container">
+        <h1>PSAS Genap</h1>
+        <p class="lead">Penilaian Sumatif Akhir jenjang</p>
+      </div>
+    </header>
+
+    <!-- KONTEN JADWAL -->
+    <main class="container" id="jadwal">
+      <h2>Jadwal Sekarang</h2>
+
+      <p>Pendidikan Agama</p>
+      <button class="btn" onclick="bukaLink('agama-islam')">Islam</button>
+      <button class="btn" onclick="bukaLink('agama-kristen')">Kristen</button>
+
+      <p>Pendidikan Pancasila</p>
+      <button class="btn" onclick="bukaLink('ppkn-7')">grade 7</button>
+      <button class="btn" onclick="bukaLink('ppkn-8')">grade 8</button>
+      <button class="btn" onclick="bukaLink('ppkn-9')">grade 9</button>
+
+      <h2>Jadwal Berikutnya</h2>
+
+      <p>IPS</p>
+      <button class="btn" onclick="bukaLink('ips-7')">grade 7</button>
+      <button class="btn" onclick="bukaLink('ips-8')">grade 8</button>
+      <button class="btn" onclick="bukaLink('ips-9')">grade 9</button>
+
+      <!-- PANEL ADMIN (HANYA MUNCUL JIKA URL DIAKHIRI ?admin=1) -->
+      <div id="panelAdmin">
+        <h3>⚙️ Panel Admin - Update Link ke GitHub</h3>
+        <label><b>GitHub Token (Otomatis tersimpan di browser Anda):</b></label><br />
+        <input type="password" id="gh-token" placeholder="Paste GitHub Token (ghp_...) di sini..." /><br />
+        <hr /><br />
+
+        <label>Agama Islam:</label><br />
+        <input type="text" id="input-agama-islam" placeholder="Paste link di sini..." /><br />
+
+        <label>Agama Kristen:</label><br />
+        <input type="text" id="input-agama-kristen" placeholder="Paste link di sini..." /><br />
+
+        <label>PPKN Grade 7:</label><br />
+        <input type="text" id="input-ppkn-7" placeholder="Paste link di sini..." /><br />
+
+        <label>PPKN Grade 8:</label><br />
+        <input type="text" id="input-ppkn-8" placeholder="Paste link di sini..." /><br />
+
+        <label>PPKN Grade 9:</label><br />
+        <input type="text" id="input-ppkn-9" placeholder="Paste link di sini..." /><br />
+
+        <label>IPS Grade 7:</label><br />
+        <input type="text" id="input-ips-7" placeholder="Paste link di sini..." /><br />
+
+        <label>IPS Grade 8:</label><br />
+        <input type="text" id="input-ips-8" placeholder="Paste link di sini..." /><br />
+
+        <label>IPS Grade 9:</label><br />
+        <input type="text" id="input-ips-9" placeholder="Paste link di sini..." /><br />
+
+        <button
+          id="btnSimpan"
+          onclick="simpanKeGitHub()"
+          style="background: #198754; color: white; padding: 10px 24px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;"
+        >
+          💾 Simpan & Publikasikan ke Siswa
+        </button>
+      </div>
+    </main>
+
+    <script>
+      // === GANTI 2 BARIS INI SESUAI AKUN & REPO GITHUB ANDA ===
+      const GITHUB_USER = 'USERNAME_GITHUB_ANDA';
+      const GITHUB_REPO = 'NAMA_REPO_ANDA';
+      // ========================================================
+
+      const daftarMapel = [
+        'agama-islam',
+        'agama-kristen',
+        'ppkn-7',
+        'ppkn-8',
+        'ppkn-9',
+        'ips-7',
+        'ips-8',
+        'ips-9'
+      ];
+      let dataLinks = {};
+
+      // 1. Ambil data link terbaru dari GitHub saat halaman dibuka
+      async function muatLink() {
+        try {
+          const res = await fetch(`links.json?t=${Date.now()}`);
+          dataLinks = await res.json();
+          daftarMapel.forEach((id) => {
+            const inputEl = document.getElementById('input-' + id);
+            if (inputEl) inputEl.value = dataLinks[id] || '';
+          });
+        } catch (err) {
+          console.error('Gagal memuat links.json:', err);
+        }
+      }
+
+      // 2. Cek apakah dibuka dengan mode admin (?admin=1)
+      const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+      if (isAdmin) {
+        document.getElementById('panelAdmin').style.display = 'block';
+        document.getElementById('gh-token').value = localStorage.getItem('gh_token') || '';
+      }
+
+      // 3. Simpan perubahan link langsung ke file links.json di GitHub
+      async function simpanKeGitHub() {
+        const token = document.getElementById('gh-token').value.trim();
+        if (!token) return alert('Masukkan GitHub Token terlebih dahulu!');
+        localStorage.setItem('gh_token', token);
+
+        const btn = document.getElementById('btnSimpan');
+        btn.innerText = '⏳ Menyimpan ke GitHub...';
+        btn.disabled = true;
+
+        const dataBaru = {};
+        daftarMapel.forEach((id) => {
+          dataBaru[id] = document.getElementById('input-' + id).value.trim();
+        });
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/links.json`;
+          // Ambil SHA file lama di GitHub
+          const getRes = await fetch(apiUrl, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const fileData = await getRes.json();
+
+          // Update isi file links.json via GitHub API
+          const updateRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Update link mapel PSAS',
+              content: btoa(JSON.stringify(dataBaru, null, 2)),
+              sha: fileData.sha
+            })
+          });
+
+          if (updateRes.ok) {
+            dataLinks = dataBaru;
+            alert('✅ Berhasil! Link terbaru sudah aktif dan bisa diakses seluruh siswa.');
+          } else {
+            alert('❌ Gagal menyimpan. Pastikan GitHub Token dan nama repo sudah benar.');
+          }
+        } catch (e) {
+          alert('❌ Terjadi kesalahan koneksi ke GitHub.');
+        } finally {
+          btn.innerText = '💾 Simpan & Publikasikan ke Siswa';
+          btn.disabled = false;
+        }
+      }
+
+      // 4. Buka link saat siswa mengklik tombol mapel
+      function bukaLink(id) {
+        const url = dataLinks[id];
+        if (url) {
+          const linkValid = url.startsWith('http') ? url : 'https://' + url;
+          window.open(linkValid, '_blank');
+        } else {
+          alert('Link ujian untuk mapel ini belum dibuka oleh panitia.');
+        }
+      }
+
+      muatLink();
+    </script>
+  </body>
+</html>
